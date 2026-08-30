@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software Engineer Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      color: #e0e0e0;
+    }
+
+    .profile-card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 50px 40px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6c63ff, #3f3d56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 42px;
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(108, 99, 255, 0.4);
+    }
+
+    .name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 16px;
+      color: #a0a0b8;
+      font-weight: 400;
+    }
+
+    .location {
+      font-size: 14px;
+      color: #8888a0;
+      margin-top: 6px;
+    }
+
+    .location span {
+      margin-right: 6px;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #6c63ff;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(108, 99, 255, 0.2);
+    }
+
+    /* ── About ── */
+    .about-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #c0c0d0;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      padding: 8px 18px;
+      background: rgba(108, 99, 255, 0.12);
+      border: 1px solid rgba(108, 99, 255, 0.3);
+      border-radius: 50px;
+      font-size: 13px;
+      color: #b8b0ff;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background: rgba(108, 99, 255, 0.3);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ── Experience ── */
+    .experience-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.3s;
+    }
+
+    .experience-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .exp-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6c63ff, #4840bb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .exp-content h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .exp-content .company {
+      font-size: 13px;
+      color: #a0a0b8;
+      margin-bottom: 6px;
+    }
+
+    .exp-content p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #8888a0;
+    }
+
+    /* ── Stats ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: rgba(108, 99, 255, 0.08);
+      border: 1px solid rgba(108, 99, 255, 0.15);
+      border-radius: 14px;
+      padding: 20px 10px;
+      transition: transform 0.3s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #6c63ff;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8888a0;
+    }
+
+    /* ── Contact ── */
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .contact-btn.primary {
+      background: linear-gradient(135deg, #6c63ff, #4840bb);
+      color: #fff;
+    }
+
+    .contact-btn.primary:hover {
+      box-shadow: 0 6px 24px rgba(108, 99, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .contact-btn.outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #c0c0d0;
+    }
+
+    .contact-btn.outline:hover {
+      border-color: #6c63ff;
+      color: #6c63ff;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .profile-card {
+        padding: 36px 24px;
+      }
+
+      .name {
+        font-size: 22px;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="avatar">👨‍💻</div>
+      <div class="name">Charles Ladu</div>
+      <div class="title">Senior Software Engineer</div>
+      <div class="location"><span>📍</span> Charles Ladu, CA</div>
+    </div>
+
+    <!-- About -->
+    <div class="section">
+      <div class="section-title">About Me</div>
+      <p class="about-text">
+        Passionate software engineer with 7+ years of experience building scalable
+        distributed systems and cloud-native applications. I thrive on turning complex
+        problems into elegant, maintainable solutions. Open-source contributor and
+        lifelong learner who believes great code tells a story.
+      </p>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Go</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">Redis</span>
+        <span class="skill-tag">gRPC</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <div class="section-title">Experience</div>
+
+      <div class="experience-item">
+        <div class="exp-icon">🚀</div>
+        <div class="exp-content">
+          <h3>Senior Software Engineer</h3>
+          <div class="company">CloudScale Inc. · 2022 – Present</div>
+          <p>Architected microservices platform handling 50M+ daily requests. Led migration to Kubernetes, reducing infra costs by 35%.</p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="exp-icon">💻</div>
+        <div class="exp-content">
+          <h3>Software Engineer</h3>
+          <div class="company">DataFlow Labs · 2019 – 2022</div>
+          <p>Built real-time data pipeline processing 2TB/day. Designed REST & gRPC APIs consumed by 100+ enterprise clients.</p>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="exp-icon">🌱</div>
+        <div class="exp-content">
+          <h3>Junior Developer</h3>
+          <div class="company">WebNova · 2017 – 2019</div>
+          <p>Developed full-stack features for SaaS platform. Implemented automated testing, achieving 92% code coverage.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="section">
+      <div class="section-title">By the Numbers</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-number">7+</div>
+          <div class="stat-label">Years Exp</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">30+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">1.2k</div>
+          <div class="stat-label">GitHub Stars</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="section" style="margin-bottom:0">
+      <div class="section-title">Get in Touch</div>
+      <div class="contact-row">
+        <a class="contact-btn primary" href="#">📧 Email Me</a>
+        <a class="contact-btn outline" href="#">🔗 LinkedIn</a>
+        <a class="contact-btn outline" href="#">🐙 GitHub</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
